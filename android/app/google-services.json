@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "648935266750",
+    "project_id": "note-2k24",
+    "storage_bucket": "note-2k24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:648935266750:android:3345d16b222cffe0f9c1ef",
+        "android_client_info": {
+          "package_name": "com.rishinali.e_firenote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWO3gFoknz4XEusHAfDKrX_2UkbE5VJGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:648935266750:android:7201bd9fcae03b80f9c1ef",
+        "android_client_info": {
+          "package_name": "com.rishinali.e_notesapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWO3gFoknz4XEusHAfDKrX_2UkbE5VJGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:648935266750:android:c2b0b33f67dd1569f9c1ef",
+        "android_client_info": {
+          "package_name": "com.rishinali.firenote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWO3gFoknz4XEusHAfDKrX_2UkbE5VJGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
