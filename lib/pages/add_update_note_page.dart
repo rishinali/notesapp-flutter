@@ -5,7 +5,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/notes_cubit.dart';
 
 class AddUpdateNotePage extends StatefulWidget {
-  const AddUpdateNotePage({super.key});
+  const AddUpdateNotePage({
+    super.key,
+    this.title,
+    this.description,
+  });
+
+  final String? title;
+  final String? description;
 
   @override
   State<AddUpdateNotePage> createState() => _AddUpdateNotePageState();
@@ -15,6 +22,19 @@ class _AddUpdateNotePageState extends State<AddUpdateNotePage> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Check the title is null, assign the value to controller if not
+    if (widget.title != null) {
+      _titleController.text = widget.title!;
+    }
+    // Check the description is null, assign the value to controller if not
+    if (widget.description != null) {
+      _descriptionController.text = widget.description!;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

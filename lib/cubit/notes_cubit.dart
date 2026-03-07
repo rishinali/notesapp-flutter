@@ -16,9 +16,11 @@ class NotesCubit extends Cubit<NotesUiState> {
         .orderBy('timestamp')
         .get()
         .then((snapshot) {
-          final notes = snapshot.docs
-              .map((document) => Note.fromJson(document.data()))
-              .toList();
+          final notes = snapshot.docs.map((document) {
+            final map = document.data();
+            map['id'] = document.id;
+            return Note.fromJson(map);
+          }).toList();
           emit(NotesUiStateSuccess(notes));
         })
         .onError((_, _) {
@@ -30,8 +32,20 @@ class NotesCubit extends Cubit<NotesUiState> {
     FirebaseService.firestoreDb
         .collection('notes')
         .add(noteMap)
-        .then((value) {
+        .then((_) {
           // We are fetching the list of notes again up on success
+          fetchNotes();
+        })
+        .onError((_, _) {});
+  }
+
+  void deleteNote(String noteId) {
+    FirebaseService.firestoreDb
+        .collection('notes')
+        // Fetch the document reference using the id
+        .doc(noteId)
+        .delete()
+        .then((_) {
           fetchNotes();
         })
         .onError((_, _) {});

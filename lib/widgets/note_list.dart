@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/notes_cubit.dart';
 import '../cubit/notes_ui_state.dart';
 import '../models/note.dart';
+import '../pages/add_update_note_page.dart';
 
 class NoteList extends StatefulWidget {
   const NoteList({super.key});
@@ -46,8 +47,27 @@ class _NoteListState extends State<NoteList> {
         return ListTile(
           title: Text(note.title!),
           subtitle: Text(note.description ?? 'No description'),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    AddUpdateNotePage(
+                      title: note.title,
+                      description: note.description,
+                    ),
+              ),
+            );
+          },
+          trailing: IconButton(
+            onPressed: () {
+              context.read<NotesCubit>().deleteNote(note.id!);
+            },
+            icon: Icon(Icons.delete),
+          ),
         );
-      },);
+      },
+    );
   }
 
   Widget _failureWidget() {
