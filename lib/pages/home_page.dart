@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:notesapp/widgets/note_list.dart';
 
 import '../utils/firebase_service.dart';
+import '../widgets/note_list.dart';
+import 'add_update_note_page.dart';
 import 'login_page.dart';
 
 class HomePage extends StatelessWidget {
@@ -23,6 +24,13 @@ class HomePage extends StatelessWidget {
         ],
       ),
       body: NoteList(),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (_) => AddUpdateNotePage()));
+        },
+        child: Icon(Icons.add),
+      ),
     );
   }
 

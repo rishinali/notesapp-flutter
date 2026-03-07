@@ -12,6 +12,8 @@ class NotesCubit extends Cubit<NotesUiState> {
 
     FirebaseService.firestoreDb
         .collection('notes')
+        // Order the fetching data based on timestamp
+        .orderBy('timestamp')
         .get()
         .then((snapshot) {
           final notes = snapshot.docs
@@ -22,5 +24,16 @@ class NotesCubit extends Cubit<NotesUiState> {
         .onError((_, _) {
           emit(NotesUiStateFailure());
         });
+  }
+
+  void addNote(Map<String, dynamic> noteMap) {
+    FirebaseService.firestoreDb
+        .collection('notes')
+        .add(noteMap)
+        .then((value) {
+          // We are fetching the list of notes again up on success
+          fetchNotes();
+        })
+        .onError((_, _) {});
   }
 }
