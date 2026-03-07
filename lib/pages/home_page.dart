@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notesapp/widgets/note_list.dart';
 
 import '../utils/firebase_service.dart';
 import 'login_page.dart';
@@ -10,6 +11,8 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        title: Text('Notes'),
+        elevation: 8.0,
         actions: [
           IconButton(
             onPressed: () {
@@ -19,9 +22,7 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text('Home Page'),
-      ),
+      body: NoteList(),
     );
   }
 
